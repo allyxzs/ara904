@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Testes, demo e gráfico
+        run: |
+          chmod +x bin/ara904
+          go vet ./...
+          go test ./... -count=1
+          ./bin/ara904 demo
+          ./bin/ara904 grafico /tmp/ara904-grafico.svg
+          diff assets/grafico.svg /tmp/ara904-grafico.svg
+          ./bin/ara904 alarmes --horas 24
+          ./bin/ara904 comodo cozinha --horas 24
